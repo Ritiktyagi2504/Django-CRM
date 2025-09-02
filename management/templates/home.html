@@ -1,15 +1,49 @@
 {% extends "base.html" %} 
 {% block content %}
 
-<div class="col-md-6 offset-md-3">
-  {% if user.is_authenticated %}
+
+{% if user.is_authenticated %}
+<h2>Customer Records </h2>
+<table class="table table-success table-border table-hover table-striped-columns">
+  <thead class='table-dark '>
+    <tr>
+      <th scope="col">created_at</th>
+      <th scope="col">Name</th>
+      
+      <th scope="col">email</th>
+      <th scope="col">phone</th>
+      <th scope="col">city</th>
+      <th scope="col">state</th>
+    </tr>
+  </thead>
+  <tbody>
+    
+      {% if records %}
+  
+        {% for record in records %}
+  
+        <tr onclick="window.location='{% url 'record' record.id %}'"  style='cursor:pointer;'>
+          <td><a href="{% url 'record' record.id  %}" class='text-decoration-none text-dark'>{{record.created_at}}</a></td>
+          <td><a href="{% url 'record' record.id  %}"class='text-decoration-none text-dark'>{{record.first_name | capfirst}}
+          {{record.last_name | capfirst}}</a></td>
+          <td><a href="{% url 'record' record.id  %}"class='text-decoration-none text-dark'>{{record.email }}</a></td>
+          <td><a href="{% url 'record' record.id  %}"class='text-decoration-none text-dark'>{{record.phone}}</a></td>
+          <td><a href="{% url 'record' record.id  %}"class='text-decoration-none text-dark'>{{record.city}}</a></td>
+          <td><a href="{% url 'record' record.id  %}"class='text-decoration-none text-dark'>{{record.state}}</a></td>
+        </tr>
+        {% endfor %}
+      {% endif %}
+  </tbody>
+</table>
+
   
   {% else %} 
+  <div class="col-md-6 offset-md-3">
   <h1>LOGIN</h1>
   <br />
   <form action='{% url "home" %}' method="POST">
     {% csrf_token %}
-    <form>
+    
       <div class="mb-3">
         <input
           type="text"
@@ -36,6 +70,6 @@
       <button type="submit" class="btn btn-secondary">Login</button>
     </form>
   </form>
-</div>
+
 {% endif %} 
 {% endblock %}

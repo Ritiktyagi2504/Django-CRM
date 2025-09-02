@@ -1,13 +1,14 @@
+import email
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 from django import forms
-
+from . models import Records
 
 class SignUpForm(UserCreationForm):
-    email=forms.CharField(label='', widgets=forms.TextInput(attrs={'class':'forms-control','placeholder':'email address'}))
-    first_name=forms.CharField(label='', max_length=100, widgets=forms.TextInput(attrs={'class':'forms-control','placeholder':'First name'}))
+    email=forms.CharField(label='', widget=forms.TextInput(attrs={'class':'forms-control','placeholder':'email address'}))
+    first_name=forms.CharField(label='', max_length=100, widget=forms.TextInput(attrs={'class':'forms-control','placeholder':'First name'}))
 
-    last_email=forms.CharField(label='', max_length=100, widgets=forms.TextInput(attrs={'class':'forms-control','placeholder':'Last name'}))
+    last_name=forms.CharField(label='', max_length=100, widget=forms.TextInput(attrs={'class':'forms-control','placeholder':'Last name'}))
 
     class Meta:
         model = User
@@ -28,7 +29,18 @@ class SignUpForm(UserCreationForm):
         self.fields['password2'].label = ''
         self.fields['password2'].help_text = '<span class="form-text text-muted"><small>Enter the same password as before, for verification.</small></span>'	
 
-
+# create add record form
+class AddRecordForm(forms.ModelForm):
+    first_name=forms.CharField(required=True,widget=forms.widgets.TextInput(attrs={"placeholder":"First Name","class":"form-control"}),label="")
+    last_name=forms.CharField(required=True,widget=forms.widgets.TextInput(attrs={"placeholder":"Last Name","class":"form-control"}),label="")
+    email=forms.CharField(required=True,widget=forms.widgets.TextInput(attrs={"placeholder":"Email","class":"form-control"}),label="")
+    phone=forms.CharField(required=True,widget=forms.widgets.TextInput(attrs={"placeholder":"Phone","class":"form-control"}),label="")
+    city=forms.CharField(required=True,widget=forms.widgets.TextInput(attrs={"placeholder":"City","class":"form-control"}),label="")
+    state=forms.CharField(required=True,widget=forms.widgets.TextInput(attrs={"placeholder":"State","class":"form-control"}),label="")
+    
+    class Meta:
+        model=Records
+        exclude=("user",)
 
      
      
